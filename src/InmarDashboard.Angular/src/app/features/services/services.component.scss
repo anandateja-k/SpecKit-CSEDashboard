@@ -1,0 +1,367 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.services-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Tab Navigation
+.tab-nav {
+  display: flex;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-lg;
+  border-bottom: 2px solid $frosted-gray;
+  padding-bottom: 0;
+  overflow-x: auto;
+
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-md $spacing-lg;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-family: $font-primary;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $inte-gray-tion;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    margin-bottom: -2px;
+
+    .material-icons-outlined { font-size: 18px; }
+
+    .tab-count {
+      padding: 1px 8px;
+      background: $frosted-gray;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    &:hover {
+      color: $deep-plum;
+    }
+
+    &.active {
+      color: $deep-plum;
+      border-bottom-color: $deep-plum;
+
+      .tab-count {
+        background: rgba($deep-plum, 0.1);
+        color: $deep-plum;
+      }
+    }
+  }
+}
+
+// Filters
+.filters-bar {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: $crisp-white;
+    border: 1px solid $frosted-gray;
+    border-radius: 24px;
+    padding: $spacing-sm $spacing-md;
+    width: 320px;
+    transition: all 0.2s ease;
+
+    &:focus-within {
+      border-color: $deep-plum;
+      box-shadow: 0 0 0 3px rgba($deep-plum, 0.08);
+    }
+
+    .material-icons-outlined {
+      font-size: 18px;
+      color: $inte-gray-tion;
+      margin-right: $spacing-sm;
+    }
+
+    input {
+      border: none;
+      background: none;
+      outline: none;
+      font-size: 0.85rem;
+      color: $midnight-blurple;
+      width: 100%;
+      font-family: $font-primary;
+      &::placeholder { color: $inte-gray-tion; }
+    }
+  }
+
+  .filter-group {
+    display: flex;
+    gap: $spacing-sm;
+  }
+
+  .filter-select {
+    padding: $spacing-sm $spacing-lg $spacing-sm $spacing-md;
+    border: 1px solid $frosted-gray;
+    border-radius: $radius-md;
+    background: $crisp-white;
+    font-family: $font-primary;
+    font-size: 0.85rem;
+    color: $midnight-blurple;
+    cursor: pointer;
+    outline: none;
+    appearance: auto;
+
+    &:focus {
+      border-color: $deep-plum;
+      box-shadow: 0 0 0 3px rgba($deep-plum, 0.08);
+    }
+  }
+}
+
+// Service Cards Grid
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: $spacing-lg;
+
+  @include respond-to(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-card {
+  @include card-base;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease-out;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  &--api::before { background: linear-gradient(90deg, $deep-plum, $timeless-teal); }
+  &--cronjob::before { background: linear-gradient(90deg, $timeless-teal, $summer-goldenrod); }
+  &--webapp::before { background: linear-gradient(90deg, $firey-sunset, $summer-goldenrod); }
+  &--function::before { background: linear-gradient(90deg, $summer-goldenrod, $deep-plum); }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+
+    .service-icon {
+      @include flex-center;
+      width: 40px;
+      height: 40px;
+      border-radius: $radius-md;
+      flex-shrink: 0;
+
+      .material-icons-outlined {
+        color: $crisp-white;
+        font-size: 20px;
+      }
+
+      &.icon--api { background: linear-gradient(135deg, $deep-plum, lighten($deep-plum, 10%)); }
+      &.icon--cronjob { background: linear-gradient(135deg, $timeless-teal, lighten($timeless-teal, 10%)); }
+      &.icon--webapp { background: linear-gradient(135deg, $firey-sunset, lighten($firey-sunset, 10%)); }
+      &.icon--function { background: linear-gradient(135deg, $summer-goldenrod, darken($summer-goldenrod, 5%)); }
+    }
+
+    .service-title {
+      flex: 1;
+      min-width: 0;
+
+      h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0 0 $spacing-xs 0;
+        color: $midnight-blurple;
+        @include truncate;
+      }
+
+      .service-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-xs;
+      }
+
+      .type-badge, .env-badge, .cat-badge {
+        padding: 1px 8px;
+        border-radius: 10px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .type-badge {
+        &.type--api { background: rgba($deep-plum, 0.1); color: $deep-plum; }
+        &.type--cronjob { background: rgba($timeless-teal, 0.1); color: $timeless-teal; }
+        &.type--webapp { background: rgba($firey-sunset, 0.1); color: $firey-sunset; }
+        &.type--function { background: rgba($summer-goldenrod, 0.15); color: darken($summer-goldenrod, 15%); }
+      }
+
+      .env-badge {
+        background: rgba($midnight-blurple, 0.08);
+        color: $midnight-blurple;
+
+        &.env--production { background: rgba($success-green, 0.1); color: darken($success-green, 10%); }
+        &.env--qa { background: rgba($info-blue, 0.1); color: $info-blue; }
+        &.env--staging { background: rgba($warning-amber, 0.1); color: $warning-amber; }
+      }
+
+      .cat-badge {
+        background: $frosted-gray;
+        color: $inte-gray-tion;
+      }
+    }
+
+    .status-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+
+      .status-dot {
+        display: block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      &.active .status-dot { background: $success-green; box-shadow: 0 0 6px rgba($success-green, 0.4); }
+      &.inactive .status-dot { background: $danger-red; }
+    }
+  }
+
+  &__desc {
+    font-size: 0.8rem;
+    color: $inte-gray-tion;
+    line-height: 1.5;
+    margin-bottom: $spacing-md;
+    flex: 1;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1px solid $frosted-gray;
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $radius-sm;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+
+      .material-icons-outlined { font-size: 14px; }
+
+      &.link--primary {
+        background: rgba($deep-plum, 0.06);
+        color: $deep-plum;
+        &:hover { background: rgba($deep-plum, 0.12); text-decoration: none; }
+      }
+
+      &.link--swagger {
+        background: rgba($success-green, 0.08);
+        color: darken($success-green, 10%);
+        &:hover { background: rgba($success-green, 0.16); text-decoration: none; }
+      }
+
+      &.link--health {
+        background: rgba($timeless-teal, 0.08);
+        color: $timeless-teal;
+        &:hover { background: rgba($timeless-teal, 0.16); text-decoration: none; }
+      }
+
+      &.link--repo {
+        background: rgba($midnight-blurple, 0.06);
+        color: $midnight-blurple;
+        &:hover { background: rgba($midnight-blurple, 0.12); text-decoration: none; }
+      }
+
+      &.link--devops {
+        background: rgba($firey-sunset, 0.06);
+        color: $burnt-apricot;
+        &:hover { background: rgba($firey-sunset, 0.12); text-decoration: none; }
+      }
+    }
+  }
+
+  &__footer {
+    padding-top: $spacing-sm;
+    border-top: 1px solid $frosted-gray;
+
+    .footer-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+      margin-bottom: $spacing-xs;
+
+      .team-info, .contact-info {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.7rem;
+        color: $inte-gray-tion;
+      }
+    }
+
+    .updated-info {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      color: $inte-gray-tion;
+      font-style: italic;
+    }
+  }
+}
+
+// No Results
+.no-results {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-xxl;
+  grid-column: 1 / -1;
+  text-align: center;
+  color: $inte-gray-tion;
+
+  .material-icons-outlined {
+    font-size: 64px;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+
+  h3 {
+    color: $midnight-blurple;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+// Loading
+.loading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: $spacing-lg;
+}

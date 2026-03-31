@@ -1,0 +1,90 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.stat-card {
+  @include card-base;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease-out;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: $radius-lg 0 0 $radius-lg;
+  }
+
+  &--plum::before { background: $deep-plum; }
+  &--teal::before { background: $timeless-teal; }
+  &--sunset::before { background: $firey-sunset; }
+  &--goldenrod::before { background: $summer-goldenrod; }
+  &--success::before { background: $success-green; }
+  &--danger::before { background: $danger-red; }
+
+  &__icon {
+    @include flex-center;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-md;
+    flex-shrink: 0;
+
+    .material-icons-outlined {
+      font-size: 24px;
+      color: $crisp-white;
+    }
+  }
+
+  &--plum .stat-card__icon { background: linear-gradient(135deg, $deep-plum, lighten($deep-plum, 10%)); }
+  &--teal .stat-card__icon { background: linear-gradient(135deg, $timeless-teal, lighten($timeless-teal, 10%)); }
+  &--sunset .stat-card__icon { background: linear-gradient(135deg, $firey-sunset, lighten($firey-sunset, 10%)); }
+  &--goldenrod .stat-card__icon { background: linear-gradient(135deg, $summer-goldenrod, lighten($summer-goldenrod, 10%)); }
+  &--success .stat-card__icon { background: linear-gradient(135deg, $success-green, lighten($success-green, 10%)); }
+  &--danger .stat-card__icon { background: linear-gradient(135deg, $danger-red, lighten($danger-red, 10%)); }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  &__value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: $midnight-blurple;
+    line-height: 1;
+  }
+
+  &__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $inte-gray-tion;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: $spacing-xs;
+  }
+
+  &__trend {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    .material-icons {
+      font-size: 16px;
+
+      &.up { color: $success-green; }
+      &.down { color: $danger-red; }
+    }
+
+    .trend-value {
+      color: $inte-gray-tion;
+    }
+  }
+}

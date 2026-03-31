@@ -1,0 +1,139 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.clusters-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.cluster-row {
+  @include card-base;
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-md;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 4px solid transparent;
+
+  &:hover {
+    border-left-color: $deep-plum;
+    transform: translateX(4px);
+  }
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    flex: 1;
+    min-width: 0;
+
+    .cluster-icon {
+      @include flex-center;
+      width: 48px;
+      height: 48px;
+      border-radius: $radius-md;
+      background: linear-gradient(135deg, $deep-plum, $timeless-teal);
+      flex-shrink: 0;
+
+      .material-icons-outlined {
+        color: $crisp-white;
+        font-size: 24px;
+      }
+    }
+
+    .cluster-details {
+      min-width: 0;
+
+      h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+        @include truncate;
+      }
+
+      .cluster-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-md;
+
+        .meta-item {
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          font-size: 0.75rem;
+          color: $inte-gray-tion;
+        }
+      }
+    }
+  }
+
+  &__stats {
+    display: flex;
+    gap: $spacing-md;
+
+    .mini-stat {
+      text-align: center;
+      padding: $spacing-sm $spacing-md;
+      background: #F8F7FC;
+      border-radius: $radius-md;
+      min-width: 70px;
+
+      &__val {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: $midnight-blurple;
+      }
+
+      &__label {
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: $inte-gray-tion;
+        font-weight: 600;
+      }
+    }
+
+    @include respond-to(lg) {
+      display: none;
+    }
+  }
+
+  &__status {
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      padding: $spacing-xs $spacing-md;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba($inte-gray-tion, 0.15);
+      color: $inte-gray-tion;
+
+      &.running {
+        background: rgba($success-green, 0.1);
+        color: $success-green;
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+    }
+  }
+
+  &__action {
+    color: $inte-gray-tion;
+    .material-icons { font-size: 20px; }
+  }
+}
+
+.loading-placeholder {
+  padding: $spacing-lg 0;
+}

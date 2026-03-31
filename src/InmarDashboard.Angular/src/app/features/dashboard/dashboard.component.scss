@@ -1,0 +1,315 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.loading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+
+  .skeleton-card {
+    @include card-base;
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+}
+
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.section-header {
+  @include flex-between;
+  margin-bottom: $spacing-lg;
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $midnight-blurple;
+  }
+
+  .view-all-link {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: $burnt-apricot;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $firey-sunset;
+      text-decoration: none;
+    }
+  }
+}
+
+// Cluster Cards
+.cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: $spacing-lg;
+}
+
+.cluster-card {
+  @include card-base;
+  animation: fadeInUp 0.4s ease-out;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-md;
+
+    .cluster-icon {
+      @include flex-center;
+      width: 44px;
+      height: 44px;
+      border-radius: $radius-md;
+      background: linear-gradient(135deg, $deep-plum, lighten($deep-plum, 10%));
+
+      .material-icons-outlined {
+        color: $crisp-white;
+        font-size: 22px;
+      }
+    }
+
+    .cluster-info {
+      flex: 1;
+
+      h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: $midnight-blurple;
+        margin: 0 0 2px 0;
+      }
+
+      .cluster-region {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        font-size: 0.75rem;
+        color: $inte-gray-tion;
+      }
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+
+      &.running {
+        background: rgba($success-green, 0.1);
+        color: $success-green;
+      }
+      &.stopped {
+        background: rgba($danger-red, 0.1);
+        color: $danger-red;
+      }
+    }
+  }
+
+  .gradient-bar {
+    margin: 0 0 $spacing-md 0;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+
+    .cluster-stat {
+      text-align: center;
+      padding: $spacing-sm;
+      background: #F8F7FC;
+      border-radius: $radius-md;
+
+      .stat-num {
+        display: block;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: $midnight-blurple;
+      }
+
+      .stat-label {
+        font-size: 0.65rem;
+        color: $inte-gray-tion;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__footer {
+    @include flex-between;
+
+    .k8s-version {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      font-size: 0.75rem;
+      color: $inte-gray-tion;
+      font-weight: 500;
+    }
+
+    .detail-link {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: $deep-plum;
+      text-decoration: none;
+
+      &:hover {
+        color: $timeless-teal;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+// Environment Cards
+.env-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: $spacing-lg;
+}
+
+.env-card {
+  @include card-base;
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+
+    .env-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: $midnight-blurple;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .env-total {
+      font-size: 0.75rem;
+      color: $inte-gray-tion;
+      font-weight: 500;
+    }
+  }
+
+  &__bars {
+    margin-bottom: $spacing-md;
+  }
+
+  .env-bar {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+
+    .bar-label {
+      width: 70px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: $midnight-blurple;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: $frosted-gray;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+
+      &--plum { background: $deep-plum; }
+      &--teal { background: $timeless-teal; }
+      &--sunset { background: $firey-sunset; }
+    }
+
+    .bar-count {
+      width: 24px;
+      text-align: right;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: $midnight-blurple;
+    }
+  }
+
+  &__health {
+    display: flex;
+    gap: $spacing-md;
+
+    .health-item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      font-size: 0.75rem;
+      font-weight: 600;
+
+      &.healthy { color: $success-green; }
+      &.unhealthy { color: $danger-red; }
+    }
+  }
+}
+
+// Error State
+.error-state {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-xxl;
+  text-align: center;
+
+  .material-icons-outlined {
+    font-size: 64px;
+    color: $inte-gray-tion;
+    margin-bottom: $spacing-md;
+  }
+
+  h3 {
+    margin-bottom: $spacing-sm;
+    color: $midnight-blurple;
+  }
+
+  p {
+    color: $inte-gray-tion;
+    margin-bottom: $spacing-lg;
+  }
+
+  .retry-btn {
+    @include flex-center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-lg;
+    background: $deep-plum;
+    color: $crisp-white;
+    border: none;
+    border-radius: $radius-md;
+    font-family: $font-primary;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: lighten($deep-plum, 5%);
+    }
+  }
+}

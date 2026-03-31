@@ -1,0 +1,84 @@
+@use './variables' as *;
+
+// ============================================
+// INMAR INTELLIGENCE - MIXINS
+// ============================================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin card-base {
+  background: $crisp-white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: $spacing-lg;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin status-badge($bg-color, $text-color: $crisp-white) {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: $bg-color;
+  color: $text-color;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@mixin inmar-gradient {
+  background: linear-gradient(135deg, $deep-plum 0%, $midnight-blurple 100%);
+}
+
+@mixin inmar-gradient-horizontal {
+  background: linear-gradient(90deg, $deep-plum 0%, $timeless-teal 50%, $firey-sunset 100%);
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: $breakpoint-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (max-width: $breakpoint-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (max-width: $breakpoint-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (max-width: $breakpoint-xl) { @content; }
+  }
+}
+
+// Inmar signature angle (22.5 degrees)
+@mixin inmar-angle-accent {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, $deep-plum, $timeless-teal, $firey-sunset);
+    transform: skewY(-22.5deg);
+    transform-origin: bottom left;
+  }
+}

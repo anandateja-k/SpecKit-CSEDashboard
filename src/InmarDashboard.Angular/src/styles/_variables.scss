@@ -1,0 +1,61 @@
+// ============================================
+// INMAR INTELLIGENCE - GLOBAL BRAND VARIABLES
+// Based on https://www.ourglobalbrandstandards.com/
+// ============================================
+
+// PRIMARY COLORS
+$deep-plum: #303584;        // Primary Anchor
+$timeless-teal: #03878C;    // Accent 01
+$firey-sunset: #F15A22;     // Accent 02
+$burnt-apricot: #D2430F;    // Text & Hyperlink UI
+$crisp-white: #FFFFFF;      // Relief + Balance
+
+// SECONDARY COLORS
+$summer-goldenrod: #FFC20E; // Accent 03
+$midnight-blurple: #1D1655; // Anchor + Small Text
+$frosted-gray: #DEDCE4;     // Offset
+$inte-gray-tion: #A0A0B5;   // Transitional Gray
+
+// STATUS COLORS
+$success-green: #2ECC71;
+$warning-amber: #F39C12;
+$danger-red: #E74C3C;
+$info-blue: #3498DB;
+
+// TYPOGRAPHY
+$font-primary: 'Montserrat', 'Arial', sans-serif;
+$font-heading: 'Montserrat', 'Arial', sans-serif;
+
+// SPACING
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// BORDER RADIUS
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+
+// SHADOWS
+$shadow-sm: 0 1px 3px rgba(29, 22, 85, 0.08);
+$shadow-md: 0 4px 12px rgba(29, 22, 85, 0.1);
+$shadow-lg: 0 8px 24px rgba(29, 22, 85, 0.12);
+$shadow-xl: 0 12px 48px rgba(29, 22, 85, 0.15);
+
+// BREAKPOINTS
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// SIDEBAR
+$sidebar-width: 260px;
+$sidebar-collapsed-width: 70px;
+
+// HEADER
+$header-height: 64px;
